@@ -70,6 +70,7 @@
   V(os)                                                                        \
   V(performance)                                                               \
   V(permission)                                                                \
+  V(can_wrap)                                                                  \
   V(pipe_wrap)                                                                 \
   V(process_wrap)                                                              \
   V(process_methods)                                                           \

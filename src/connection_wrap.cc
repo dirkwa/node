@@ -1,5 +1,6 @@
 #include "connection_wrap.h"
 
+#include "can_wrap.h"
 #include "connect_wrap.h"
 #include "env-inl.h"
 #include "pipe_wrap.h"
@@ -136,6 +137,17 @@ template void ConnectionWrap<PipeWrap, uv_pipe_t>::AfterConnect(
     uv_connect_t* handle, int status);
 
 template void ConnectionWrap<TCPWrap, uv_tcp_t>::AfterConnect(
+    uv_connect_t* handle, int status);
+
+template ConnectionWrap<CANWrap, uv_pipe_t>::ConnectionWrap(
+    Environment* env,
+    Local<Object> object,
+    ProviderType provider);
+
+template void ConnectionWrap<CANWrap, uv_pipe_t>::OnConnection(
+    uv_stream_t* handle, int status);
+
+template void ConnectionWrap<CANWrap, uv_pipe_t>::AfterConnect(
     uv_connect_t* handle, int status);
 
 

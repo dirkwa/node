@@ -55,6 +55,8 @@ namespace node {
   V(JSSTREAM)                                                                  \
   V(JSUDPWRAP)                                                                 \
   V(MESSAGEPORT)                                                               \
+  V(CANCONNECTWRAP)                                                            \
+  V(CANWRAP)                                                                   \
   V(PIPECONNECTWRAP)                                                           \
   V(PIPESERVERWRAP)                                                            \
   V(PIPEWRAP)                                                                  \

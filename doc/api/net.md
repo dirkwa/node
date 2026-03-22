@@ -1148,6 +1148,53 @@ For [IPC][] connections, available `options` are:
   See [Identifying paths for IPC connections][]. If provided, the TCP-specific
   options above are ignored.
 
+<!-- YAML
+added: REPLACEME
+-->
+
+For [CAN][] connections (Linux only), available `options` are:
+
+* `canDevice` {string} Required. CAN interface name (e.g. `'can0'`, `'vcan0'`).
+  If provided, the TCP-specific and IPC-specific options above are ignored.
+
+CAN (Controller Area Network) sockets provide access to the Linux SocketCAN
+subsystem. The socket receives and sends raw `struct can_frame` data (16 bytes
+per frame). Frame parsing and construction is the caller's responsibility.
+
+CAN sockets are immediately ready after binding to the interface — there is no
+asynchronous connect phase. The `'connect'` event is emitted on the next tick
+after bind completes.
+
+```mjs
+import net from 'node:net';
+
+const socket = net.createConnection({ canDevice: 'can0' });
+socket.on('data', (buf) => {
+  // Each read may contain one or more 16-byte struct can_frame
+  for (let i = 0; i + 16 <= buf.length; i += 16) {
+    const canId = buf.readUInt32LE(i) & 0x1FFFFFFF;
+    const dlc = buf[i + 4];
+    const data = buf.subarray(i + 8, i + 8 + dlc);
+    console.log(`CAN ID: 0x${canId.toString(16)} data: ${data.toString('hex')}`);
+  }
+});
+```
+
+```cjs
+const net = require('node:net');
+
+const socket = net.createConnection({ canDevice: 'can0' });
+socket.on('data', (buf) => {
+  // Each read may contain one or more 16-byte struct can_frame
+  for (let i = 0; i + 16 <= buf.length; i += 16) {
+    const canId = buf.readUInt32LE(i) & 0x1FFFFFFF;
+    const dlc = buf[i + 4];
+    const data = buf.subarray(i + 8, i + 8 + dlc);
+    console.log(`CAN ID: 0x${canId.toString(16)} data: ${data.toString('hex')}`);
+  }
+});
+```
+
 #### `socket.connect(path[, connectListener])`
 
 * `path` {string} Path the client should connect to. See
@@ -2023,6 +2070,7 @@ net.isIPv6('::1'); // returns true
 net.isIPv6('fhqwhgads'); // returns false
 ```
 
+[CAN]: https://docs.kernel.org/networking/can.html
 [IPC]: #ipc-support
 [Identifying paths for IPC connections]: #identifying-paths-for-ipc-connections
 [RFC 8305]: https://www.rfc-editor.org/rfc/rfc8305.txt
